@@ -1,17 +1,75 @@
+import { useState } from "react";
+
+
 function Contact() {
+
+    const initialState = {
+        name: "",
+        email: "",
+        contact: "",
+        address: "",
+    };
+
+    const [formData, setFormData] = useState(initialState);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+    };
+ 
+    const formSubmitting = (e) => {
+        e.preventDefault();
+        if(formData.name && formData.email && formData.contact && formData.address){
+            localStorage.setItem("userFormData", JSON.stringify(formData));  
+            console.log('formdata : ', formData);
+        }
+    }
+
+    const formReset = () => {
+        setFormData(initialState);
+    }
+
     return (
         <section id="contact" className="bg-light container">
             <div className="row">
                 <div className="col-12 col-lg-6">
                     <h2 className="text-center my-3">Stay ahead with Us</h2>
 
-                    <form className="mt-4">
-                        <input className="form-control mb-2" placeholder="Enter your name" />
-                        <input className="form-control mb-2" placeholder="Enter your contact number" />
-                        <input className="form-control mb-2" placeholder="Enter your address" />
-                        <input className="form-control mb-2" placeholder="Enter your mail id" />
-                        <button type="button" className="btn btn-primary w-25 me-2 my-3" > Submit </button>
-                        <button type="button" className="btn btn-primary w-25 ms-2 my-3" > Reset </button>
+                    <form className="mt-4" onSubmit={formSubmitting}>
+
+                        <label className="col-12 col-md-4 col-form-label">Name : </label>
+                        <input className="form-control mb-2 col-12 col-md-8 d-inline" placeholder="Enter your name"
+                            type="text"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required />
+
+                        <label className="col-12 col-md-4 col-form-label">Email ID : </label>
+                        <input className="form-control mb-2 col-12 col-md-8 d-inline" placeholder="Enter your mail id"
+                            type="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required />
+
+                        <label className="col-12 col-md-4 col-form-label">Contact Number : </label>                        
+                        <input className="form-control mb-2 col-12 col-md-8 d-inline" placeholder="Enter your contact number"
+                            type="number"
+                            name="contact"
+                            value={formData.contact}
+                            onChange={handleChange}
+                            required />
+
+                        <label className="col-12 col-md-4 col-form-label">Address : </label>                            
+                        <input className="form-control mb-2 col-12 col-md-8 d-inline" placeholder="Enter your address"
+                            type="textariea"
+                            name="address"
+                            value={formData.address}
+                            onChange={handleChange}
+                            required />
+                        <button type="submit" className="btn btn-primary w-25 me-2 my-3" > Submit </button>
+                        <button type="button" className="btn btn-primary w-25 ms-2 my-3" onClick={() => formReset()}> Reset </button>
                     </form>
                 </div>
 
