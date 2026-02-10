@@ -17,14 +17,38 @@ function Contact() {
         setFormData({ ...formData, [name]: value });
     };
  
-    const formSubmitting = (e) => {
+    const formSubmitting = async (e) => {
         e.preventDefault();
         if(formData.name && formData.email && formData.contact && formData.address){
             localStorage.setItem("userFormData", JSON.stringify(formData));  
             console.log('formdata : ', formData);
+
+                // await fetch("https://script.google.com/macros/s/AKfycbyeK3D4c78tLvUYqwxAJ5Lk61I28zsof0fhwYd5l-DEwJaNne5PuGxxmkru8VI69L2T-Q/exec", {
+                // method: "POST",
+                // body: JSON.stringify(formData),
+                // headers: {
+                //     "Content-Type": "application/json"
+                // }
+                // });
+                    try {
+                    const res = await fetch("https://script.google.com/macros/s/AKfycbyeK3D4c78tLvUYqwxAJ5Lk61I28zsof0fhwYd5l-DEwJaNne5PuGxxmkru8VI69L2T-Q/exec", {
+                        method: "POST",
+                        // headers: { "Content-Type": "application/json" },
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                                body: JSON.stringify(formData),
+                    });
+
+                    const data = await res.json();
+                    console.log("Response:", data);
+                    } 
+                    catch (err) {
+                    console.error("Fetch error:", err);
+                    }
+
         }
     }
 
+    
     const formReset = () => {
         setFormData(initialState);
     }
@@ -63,7 +87,7 @@ function Contact() {
 
                         <label className="col-12 col-md-4 col-form-label">Address : </label>                            
                         <input className="form-control mb-2 col-12 col-md-8 d-inline" placeholder="Enter your address"
-                            type="textariea"
+                            type="text"
                             name="address"
                             value={formData.address}
                             onChange={handleChange}
