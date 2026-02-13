@@ -21,28 +21,19 @@ function Contact() {
         e.preventDefault();
         if(formData.name && formData.email && formData.contact && formData.address){
             localStorage.setItem("userFormData", JSON.stringify(formData));  
-            console.log('formdata : ', formData);
 
-                // await fetch("https://script.google.com/macros/s/AKfycbyeK3D4c78tLvUYqwxAJ5Lk61I28zsof0fhwYd5l-DEwJaNne5PuGxxmkru8VI69L2T-Q/exec", {
-                // method: "POST",
-                // body: JSON.stringify(formData),
-                // headers: {
-                //     "Content-Type": "application/json"
-                // }
-                // });
                     try {
                     const res = await fetch("https://script.google.com/macros/s/AKfycbyeK3D4c78tLvUYqwxAJ5Lk61I28zsof0fhwYd5l-DEwJaNne5PuGxxmkru8VI69L2T-Q/exec", {
-                        method: "POST",
-                        // headers: { "Content-Type": "application/json" },
+                        method: "POST", 
                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                                body: JSON.stringify(formData),
+                        body: JSON.stringify(formData),
                     });
 
-                    const data = await res.json();
-                    console.log("Response:", data);
+                    const data = await res.json(); 
+                    setFormData(initialState);
                     } 
-                    catch (err) {
-                    console.error("Fetch error:", err);
+                    catch (err) { 
+                    setFormData(initialState);
                     }
 
         }
