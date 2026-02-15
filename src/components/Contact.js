@@ -32,6 +32,7 @@ function Contact() {
                     const data = await res.json(); 
                     setFormData(initialState);
                     } 
+
                     catch (err) { 
                     setFormData(initialState);
                     }
